@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal Unit Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B7BFF'><circle cx='12' cy='12' r='3'/><path d='M12 1v6m0 6v6m11-7h-6m-6 0H1'/></svg>">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B7BFF'><circle cx='12' cy='12' r='3'/><path d='M12 1v6m0 6v6m11-7h-6m-6 0H1'/></svg>">
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json">
+
+<!-- Theme colors -->
+<meta name="theme-color" content="#4B7BFF">
+<meta name="msapplication-TileColor" content="#4B7BFF">
+
+</head>
+<body>
+  <header class="header">
+    <div class="header__container">
+      <h1 class="header__title">Universal Unit Converter</h1>
+      <p class="header__subtitle">Convert between units instantly</p>
+    </div>
+  </header>
+
+  <!-- Theme Toggle Button -->
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark theme" title="Toggle theme">
+  <svg class="icon__feathericons icon__sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+  </svg>
+  <svg class="icon__feathericons icon__moon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+
+  <main class="main">
+    <!-- Filter Tabs -->
+    <nav class="filters" role="tablist" aria-label="Unit category filters">
+      <button class="filters__tab filters__tab--active" data-category="all" role="tab" aria-selected="true" tabindex="0">
+        <svg class="icon__feathericons" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"></path>
+        </svg>
+        All Units
+      </button>
+      <button class="filters__tab" data-category="measurement" role="tab" aria-selected="false" tabindex="-1">
+        <svg class="icon__feathericons" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        </svg>
+        Physical
+      </button>
+      <button class="filters__tab" data-category="digital" role="tab" aria-selected="false" tabindex="-1">
+        <svg class="icon__feathericons" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+          <line x1="7" y1="2" x2="7" y2="22"></line>
+          <line x1="17" y1="2" x2="17" y2="22"></line>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <line x1="2" y1="7" x2="7" y2="7"></line>
+          <line x1="2" y1="17" x2="7" y2="17"></line>
+          <line x1="17" y1="17" x2="22" y2="17"></line>
+          <line x1="17" y1="7" x2="22" y2="7"></line>
+        </svg>
+        Digital
+      </button>
+      <button class="filters__tab" data-category="engineering" role="tab" aria-selected="false" tabindex="-1">
+        <svg class="icon__feathericons" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        Engineering
+      </button>
+    </nav>
+
+    <!-- Converter Cards Grid -->
+    <section class="converters" aria-label="Unit converter cards">
+      <div class="converters__grid" id="convertersGrid">
+        <!-- Cards will be dynamically generated -->
+      </div>
+    </section>
+
+    <!-- Active Converter Modal -->
+    <div class="modal" id="converterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+      <div class="modal__backdrop" aria-hidden="true"></div>
+      <div class="modal__content">
+        <header class="modal__header">
+          <h2 class="modal__title" id="modalTitle">Unit Converter</h2>
+          <button class="modal__close" aria-label="Close converter">
+            <svg class="icon__feathericons" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </header>
+        
+        <div class="converter">
+          <div class="converter__section">
+            <label class="converter__label" for="fromValue">From</label>
+            <div class="converter__input-group">
+              <input type="number" class="converter__input" id="fromValue" placeholder="Enter value" step="any" autocomplete="off">
+              <select class="converter__select" id="fromUnit" aria-label="From unit">
+                <!-- Options populated dynamically -->
+              </select>
+            </div>
+          </div>
+
+          <div class="converter__swap">
+            <button class="converter__swap-btn" aria-label="Swap units" id="swapBtn">
+              <svg class="icon__feathericons" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="converter__section">
+            <label class="converter__label" for="toValue">To</label>
+            <div class="converter__input-group">
+              <input type="number" class="converter__input converter__input--result" id="toValue" placeholder="Result" readonly tabindex="-1">
+              <select class="converter__select" id="toUnit" aria-label="To unit">
+                <!-- Options populated dynamically -->
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="converter__info" id="conversionInfo" aria-live="polite">
+          <p class="converter__formula" id="formulaText"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Loading State -->
+  <div class="loading" id="loadingState" aria-hidden="true">
+    <div class="loading__spinner" aria-label="Loading"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
